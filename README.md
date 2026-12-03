@@ -1,4 +1,4 @@
-#FITBRO AI 💪
+#𝔽𝕀𝕋𝔹ℝ𝕆💪
 
 Your AI-Powered Fitness Assistant
 
