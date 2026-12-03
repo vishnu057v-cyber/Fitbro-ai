@@ -1,109 +1,65 @@
-# FITBRO AI 💪
+#FITBRO AI 💪
 
-**Your Personal AI Fitness Assistant**
+Your AI-Powered Fitness Assistant
 
-FITBRO AI is an early-stage fitness web-app backend. It provides an exercise library by body part and API endpoints for general nutrition guidance, workout schedules, progress entries, fitness preferences and an OpenAI-powered assistant.
+FITBRO AI is an intelligent fitness assistant powered by Google Gemini AI and built using Python and Streamlit.
 
-## Features
+It helps users explore workout ideas, understand balanced nutrition, organize weekly activity schedules, and learn about fitness through an AI-powered chatbot.
 
-- **Workout:** Look up exercises for chest, back, shoulders, biceps, triceps, legs and abs.
-- **Nutrition:** Request general balanced-nutrition education and meal ideas.
-- **Schedule:** View an example weekly workout schedule and submit a customized schedule.
-- **Progress:** Submit an exercise and progress note.
-- **Profile:** Submit experience level and equipment preferences.
-- **AI Assistant:** Ask general fitness and exercise questions.
+🚀 Features
 
-> **Development status:** This is a starter backend, not a finished website. The schedule, progress and profile endpoints currently return submitted data but do not save it permanently. A frontend, database, authentication and deployment configuration still need to be built.
+- 🏋️ Workout: Explore exercises for different body parts.
+- 🥗 Nutrition: Learn about balanced nutrition and healthy eating.
+- 📅 Schedule: Organize a weekly workout and recovery schedule.
+- 📈 Progress Journal: Record your fitness learning and activities.
+- 🤖 AI Assistant: Ask fitness-related questions using Google Gemini.
 
-## Project files
+🛠️ Technologies Used
 
-```text
-fitbro-ai/
-├── app.py
+- Python
+- Streamlit
+- Google Gemini API
+- Google GenAI Python SDK
+
+📂 Project Structure
+
+Fitbro-ai/
+│
+├── streamlit_app.py
 ├── requirements.txt
-└── README.md
-```
+├── README.md
+└── app.py
 
-## Requirements
+⚙️ Installation
 
-- Python 3.10 or newer
-- An OpenAI API key for AI-powered endpoints
+Install the required libraries:
 
-## Run locally
+pip install -r requirements.txt
 
-1. Download or clone this repository.
-2. Install dependencies:
+🔑 API Configuration
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+FITBRO AI uses the Google Gemini API.
 
-3. Set environment variables. For example, in a local `.env` file:
+Add your API key to Streamlit Secrets:
 
-   ```env
-   OPENAI_API_KEY=your_api_key_here
-   OPENAI_MODEL=gpt-4.1-mini
-   ```
+GOOGLE_API_KEY = "YOUR_GEMINI_API_KEY"
 
-4. Start the server:
+Never publish your API key in GitHub.
 
-   ```bash
-   python app.py
-   ```
+🌐 Deployment
 
-5. Open `http://127.0.0.1:5000` in your browser.
+This project is deployed using Streamlit Community Cloud.
 
-**Never commit `.env` or your API key to GitHub.** Add `.env` to `.gitignore` before committing secrets or local configuration. Configure secrets through your hosting provider's environment-variable settings when deploying.
+🎯 Project Goal
 
-## API endpoints
+To create an accessible AI-powered fitness assistant that makes learning about exercise, nutrition, recovery, and fitness habits easier.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | Basic application information |
-| GET | `/api/health` | Server and AI configuration status |
-| GET | `/api/workouts?body_part=chest` | Exercises for a body part |
-| POST | `/api/nutrition` | General nutrition guidance |
-| GET | `/api/schedule` | Example weekly schedule |
-| POST | `/api/schedule` | Validate and return a custom schedule |
-| POST | `/api/progress` | Receive a progress entry |
-| POST | `/api/profile` | Receive fitness preferences |
-| POST | `/api/assistant` | Ask FITBRO AI a question |
+👨‍💻 Developer
 
-### Example AI request
+FITBRO AI Project
 
-Send a `POST` request to `/api/assistant` with JSON:
+Built with Python, Streamlit and Google Gemini AI.
 
-```json
-{
-  "message": "Explain beginner-friendly chest exercises."
-}
-```
+---
 
-### Example workout request
-
-```text
-GET /api/workouts?body_part=chest
-```
-
-Valid body parts: `chest`, `back`, `shoulders`, `biceps`, `triceps`, `legs`, `abs`.
-
-## Safety and privacy
-
-- Keep API keys private and out of source code.
-- This starter version has no user authentication or database.
-- Do not submit sensitive personal or medical information.
-- Fitness responses are general educational information, not medical advice.
-- Stop exercising if you experience pain and seek qualified guidance for medical concerns.
-
-## Roadmap
-
-- Build the mobile-friendly five-tab frontend.
-- Add persistent database storage.
-- Add secure user authentication and authorization.
-- Connect frontend forms to the backend.
-- Add exercise demonstrations and richer exercise data.
-- Test and deploy the application.
-
-## Project
-
-**FITBRO AI** — built with Python, Flask and the OpenAI API.
+FITBRO AI is an educational fitness assistant, not a substitute for professional medical or fitness guidance.
