@@ -1,0 +1,173 @@
+import os
+import streamlit as st
+from google import genai
+from google.genai import types
+
+st.set_page_config(
+    page_title="FITBRO AI",
+    page_icon="💪",
+    layout="wide",
+)
+
+SYSTEM_INSTRUCTION = """
+You are FITBRO AI, a friendly, age-appropriate fitness learning assistant.
+Give general educational information, not medical diagnosis or treatment.
+Encourage safe technique, gradual progress, rest, sleep, hydration, and balanced
+meals. Do not promote extreme exercise, restrictive diets, calorie targets,
+supplements, or judging bodies by appearance. If a user mentions pain, injury,
+dizziness, or feeling unwell during exercise, advise them to stop and speak
+with a trusted adult and a qualified health professional.
+Keep answers practical, respectful, and easy to understand.
+"""
+
+st.title("💪 FITBRO AI")
+st.caption("Your friendly fitness learning companion")
+
+def read_api_key():
+    """Read the Gemini key from Streamlit Secrets or a local environment variable."""
+    try:
+        key = st.secrets.get("GOOGLE_API_KEY", "")
+        if key:
+            return key
+    except Exception:
+        pass
+    return os.getenv("GOOGLE_API_KEY", "")
+
+def ask_gemini(prompt, history=None):
+    api_key = read_api_key()
+    if not api_key:
+        st.error(
+            "Gemini is not connected yet. Add GOOGLE_API_KEY in "
+            "Streamlit → App settings → Secrets, then reboot the app."
+        )
+        return None
+
+    try:
+        client = genai.Client(api_key=api_key)
+        chat_history = history or []
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=chat_history + [prompt],
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTION,
+                temperature=0.6,
+                max_output_tokens=900,
+            ),
+        )
+        return response.text or "I couldn't create a text answer. Please try again."
+    except Exception as error:
+        st.error(f"Gemini request failed: {error}")
+        return None
+
+workout_tab, nutrition_tab, schedule_tab, assistant_tab = st.tabs(
+    ["🏋️ Workout ideas", "🥗 Nutrition learning", "📅 Weekly plan", "🤖 AI assistant"]
+)
+
+with workout_tab:
+    st.subheader("Explore workout ideas")
+    focus = st.selectbox(
+        "Choose a focus",
+        ["Full body", "Chest", "Back", "Shoulders", "Arms", "Legs", "Core"],
+    )
+    experience = st.selectbox("Experience", ["Beginner", "Some experience"])
+    if st.button("Generate workout ideas"):
+        prompt = (
+            f"Suggest a safe, general {experience.lower()} learning session focused on {focus}. "
+            "Include a gentle warm-up, a few accessible exercise ideas, technique reminders, "
+            "rest guidance, and a cool-down. Include easier alternatives. Avoid maximum lifts, "
+            "training to failure, or rigid intense prescriptions."
+        )
+        with st.spinner("FITBRO AI is preparing ideas..."):
+            answer = ask_gemini(prompt)
+        if answer:
+            st.markdown(answer)
+    st.info("Use comfortable movements, learn correct technique, and take rest when needed.")
+
+with nutrition_tab:
+    st.subheader("Learn about balanced nutrition")
+    topic = st.selectbox(
+        "Choose a topic",
+        [
+            "What makes a balanced meal?",
+            "Everyday snack ideas",
+            "Hydration and activity",
+            "Why sleep and regular meals matter",
+            "Protein, carbohydrates and fats",
+        ],
+    )
+    if st.button("Explain nutrition topic"):
+        prompt = (
+            f"Explain '{topic}' in simple, practical language for a teenager. "
+            "Give balanced, non-restrictive examples. Do not give weight-loss diets, "
+            "calorie targets, or supplement recommendations."
+        )
+        with st.spinner("Preparing an explanation..."):
+            answer = ask_gemini(prompt)
+        if answer:
+            st.markdown(answer)
+
+with schedule_tab:
+    st.subheader("Create a balanced weekly activity plan")
+    st.write("Choose a mix of activity, enjoyable movement, and recovery.")
+    options = [
+        "Rest / gentle movement",
+        "Full-body basics",
+        "Walking or enjoyable cardio",
+        "Mobility and stretching",
+        "Sports or fun activity",
+        "Technique practice",
+    ]
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    plan = {}
+    for day in days:
+        plan[day] = st.selectbox(day, options, key=f"plan_{day}")
+    if st.button("Review my weekly plan"):
+        summary = "\n".join(f"{day}: {activity}" for day, activity in plan.items())
+        prompt = (
+            "Review this general weekly activity plan for balance and recovery. "
+            "Suggest gentle adjustments if useful; do not make it more intense.\n\n"
+            + summary
+        )
+        with st.spinner("Reviewing your plan..."):
+            answer = ask_gemini(prompt)
+        if answer:
+            st.markdown(answer)
+
+with assistant_tab:
+    st.subheader("Chat with FITBRO AI")
+    st.write("Ask about exercise basics, technique, recovery, or balanced everyday nutrition.")
+
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
+
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    user_text = st.chat_input("Ask FITBRO AI a question...")
+    if user_text:
+        st.session_state.messages.append({"role": "user", "content": user_text})
+        with st.chat_message("user"):
+            st.markdown(user_text)
+
+        recent_messages = st.session_state.messages[-10:]
+        conversation = []
+        for message in recent_messages:
+            role = "User" if message["role"] == "user" else "FITBRO AI"
+            conversation.append(f"{role}: {message['content']}")
+        prompt = "\n\n".join(conversation) + "\n\nFITBRO AI:"
+
+        with st.chat_message("assistant"):
+            with st.spinner("FITBRO AI is thinking..."):
+                answer = ask_gemini(prompt)
+            if answer:
+                st.markdown(answer)
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": answer}
+                )
+
+st.divider()
+st.caption(
+    "FITBRO AI provides general educational information and is not a substitute "
+    "for a qualified coach or healthcare professional."
+)
