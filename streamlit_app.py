@@ -63,15 +63,13 @@ def ask_gemini(prompt, history=None):
     if not prompt or not prompt.strip():
         return None
     now = time.time()
-
-last_request = st.session_state.get(
+    last_request =
+st.session_state.get(
     "last_gemini_request", 0
 )
-
     if now - last_request < 10:
         return "⏳ Please wait 10 seconds between requests."
-
-st.session_state["last_gemini_request"] = now
+        st.session_state["last_gemini_request"] = now
     try:
         client = genai.Client(api_key=api_key)
         chat_history = history or []
