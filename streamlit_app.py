@@ -74,7 +74,7 @@ def ask_gemini(prompt, history=None):
     try:
         client = genai.Client(api_key=api_key)
         chat_history = history or []
-         response = client.models.generate_content(
+        response = client.models.generate_content(
             model="gemini-3.8-flash",
             contents=chat_history + [prompt],
             config=types.GenerateContentConfig(
