@@ -64,7 +64,7 @@ def ask_gemini(prompt, history=None):
         return None
     now = time.time()
     last_request =
-st.session_state.get(
+    st.session_state.get(
     "last_gemini_request", 0
 )
     if now - last_request < 10:
