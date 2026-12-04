@@ -69,7 +69,7 @@ st.session_state.get(
 )
     if now - last_request < 10:
         return "⏳ Please wait 10 seconds between requests."
-        st.session_state["last_gemini_request"] = now
+      st.session_state["last_gemini_request"] = now
     try:
         client = genai.Client(api_key=api_key)
         chat_history = history or []
