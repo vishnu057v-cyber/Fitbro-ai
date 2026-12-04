@@ -1,5 +1,6 @@
 import os
 import streamlit as st
+import time
 from google import genai
 from google.genai import types
 
@@ -61,10 +62,20 @@ def ask_gemini(prompt, history=None):
         return None
     if not prompt or not prompt.strip():
         return None
+    now = time.time()
+
+last_request = st.session_state.get(
+    "last_gemini_request", 0
+)
+
+    if now - last_request < 10:
+        return "⏳ Please wait 10 seconds between requests."
+
+st.session_state["last_gemini_request"] = now
     try:
         client = genai.Client(api_key=api_key)
         chat_history = history or []
-        response = client.models.generate_content(
+         response = client.models.generate_content(
             model="gemini-3.8-flash",
             contents=chat_history + [prompt],
             config=types.GenerateContentConfig(
