@@ -59,7 +59,8 @@ def ask_gemini(prompt, history=None):
             "Streamlit → App settings → Secrets, then reboot the app."
         )
         return None
-
+    if not prompt or not prompt.strip():
+        return None
     try:
         client = genai.Client(api_key=api_key)
         chat_history = history or []
