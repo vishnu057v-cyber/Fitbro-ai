@@ -63,7 +63,7 @@ def ask_gemini(prompt, history=None):
     if not prompt or not prompt.strip():
         return None
     now = time.time()
-        last_request =
+    last_request =
 st.session_state.get(
     "last_gemini_request", 0
 )
