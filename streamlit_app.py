@@ -138,22 +138,22 @@ with workout_tab:
             ["Squat", "Push-up", "Bird Dog"]
         )
 
-        if visual_choice == "Squat":
-            st.image(
+    if visual_choice == "Squat":
+        st.image(
                 "https://commons.wikimedia.org/wiki/Special:FilePath/Squats.svg",
                 use_container_width=True
             )
             st.caption("Squat illustration — Wikimedia Commons, Everkinetic.")
 
-        elif visual_choice == "Push-up":
-            st.image(
+    elif visual_choice == "Push-up":
+        st.image(
                 "https://commons.wikimedia.org/wiki/Special:FilePath/Push-up.jpg",
                 use_container_width=True
             )
             st.caption("Push-up photo — Uzltt123, CC BY-SA 4.0.")
 
-        elif visual_choice == "Bird Dog":
-            st.image(
+    elif visual_choice == "Bird Dog":
+        st.image(
                 "https://commons.wikimedia.org/wiki/Special:FilePath/Bird_dog_exercise.jpg",
                 use_container_width=True
             )
