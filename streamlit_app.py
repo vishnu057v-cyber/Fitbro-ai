@@ -131,7 +131,7 @@ with workout_tab:
             st.markdown(answer)
     st.info("Use comfortable movements, learn correct technique, and take rest when needed.")
     
-        st.subheader("🖼️ Visual Exercise Guide")
+    st.subheader("🖼️ Visual Exercise Guide")
 
         visual_choice = st.selectbox(
             "Choose an exercise to view",
