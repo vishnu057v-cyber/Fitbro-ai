@@ -130,6 +130,34 @@ with workout_tab:
         if answer:
             st.markdown(answer)
     st.info("Use comfortable movements, learn correct technique, and take rest when needed.")
+    
+        st.subheader("🖼️ Visual Exercise Guide")
+
+        visual_choice = st.selectbox(
+            "Choose an exercise to view",
+            ["Squat", "Push-up", "Bird Dog"]
+        )
+
+        if visual_choice == "Squat":
+            st.image(
+                "https://commons.wikimedia.org/wiki/Special:FilePath/Squats.svg",
+                use_container_width=True
+            )
+            st.caption("Squat illustration — Wikimedia Commons, Everkinetic.")
+
+        elif visual_choice == "Push-up":
+            st.image(
+                "https://commons.wikimedia.org/wiki/Special:FilePath/Push-up.jpg",
+                use_container_width=True
+            )
+            st.caption("Push-up photo — Uzltt123, CC BY-SA 4.0.")
+
+        elif visual_choice == "Bird Dog":
+            st.image(
+                "https://commons.wikimedia.org/wiki/Special:FilePath/Bird_dog_exercise.jpg",
+                use_container_width=True
+            )
+            st.caption("Bird Dog photo — PTPioneer, CC BY 2.0.")
 
 with nutrition_tab:
     st.subheader("Learn about balanced nutrition")
