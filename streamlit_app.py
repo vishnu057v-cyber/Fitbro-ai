@@ -133,7 +133,7 @@ with workout_tab:
     
     st.subheader("🖼️ Visual Exercise Guide")
 
-        visual_choice = st.selectbox(
+    visual_choice = st.selectbox(
             "Choose an exercise to view",
             ["Squat", "Push-up", "Bird Dog"]
         )
