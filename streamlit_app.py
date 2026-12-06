@@ -165,7 +165,7 @@ with workout_tab:
         use_container_width=True
     )
 
-        exercises = {
+    exercises = {
         "Push-up": [
             "Step 1: Start in a plank position with hands under your shoulders.",
             "Step 2: Bend your elbows and lower your chest comfortably.",
@@ -219,7 +219,8 @@ with workout_tab:
         ]
     }
 
-    selected_exercise = st.selectbox(
+    selected_exercise =
+    st.selectbox(
         "Choose an exercise",
     list(exercises.keys())
     )
