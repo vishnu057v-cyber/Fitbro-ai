@@ -131,7 +131,7 @@ with workout_tab:
             st.markdown(answer)
     st.info("Use comfortable movements, learn correct technique, and take rest when needed.")
     
-    st.subheader("🖼️ Visual Exercise Guide")
+    st.subheader("🖼️ FITBRO AI Visual Exercise Guide")
 
     visual_choice = st.selectbox(
             "Choose an exercise to view",
@@ -158,6 +158,82 @@ with workout_tab:
                 use_container_width=True
             )
         st.caption("Bird Dog photo — PTPioneer, CC BY 2.0.")
+    
+        st.image(
+        "fitbro_exercise_guide.png",
+        caption="FITBRO AI - Exercise Guide",
+        use_container_width=True
+    )
+
+        exercises = {
+        "Push-up": [
+            "Step 1: Start in a plank position with hands under your shoulders.",
+            "Step 2: Bend your elbows and lower your chest comfortably.",
+            "Step 3: Push back up while keeping your body aligned."
+        ],
+        "Squat": [
+            "Step 1: Stand with feet about shoulder-width apart.",
+            "Step 2: Push your hips back and bend your knees.",
+            "Step 3: Return to standing smoothly."
+        ],
+        "Pull-up": [
+            "Step 1: Hold a secure pull-up bar with a comfortable grip.",
+            "Step 2: Pull yourself upward with control.",
+            "Step 3: Lower yourself slowly. Use assistance if needed."
+        ],
+        "Bench Press": [
+            "Step 1: Lie comfortably on the bench with feet supported.",
+            "Step 2: Hold the bar with a secure grip.",
+            "Step 3: Lower it with control and press upward.",
+            "Safety: Use a qualified spotter and appropriate supervision."
+        ],
+        "Leg Press": [
+            "Step 1: Sit with your back supported and feet on the platform.",
+            "Step 2: Push the platform away without locking your knees.",
+            "Step 3: Return slowly without lifting your hips."
+        ],
+        "Shoulder Press": [
+            "Step 1: Sit upright with dumbbells around shoulder height.",
+            "Step 2: Press upward smoothly.",
+            "Step 3: Lower the dumbbells with control."
+        ],
+        "Bird Dog": [
+            "Step 1: Start on your hands and knees.",
+            "Step 2: Extend one arm and the opposite leg.",
+            "Step 3: Return slowly and switch sides."
+        ],
+        "Bicep Curl": [
+            "Step 1: Hold dumbbells beside your body.",
+            "Step 2: Bend your elbows and curl upward.",
+            "Step 3: Lower slowly without swinging."
+        ],
+        "Hammer Curl": [
+            "Step 1: Hold dumbbells with palms facing inward.",
+            "Step 2: Curl the dumbbells toward your shoulders.",
+            "Step 3: Lower them slowly."
+        ],
+        "Triceps Extension": [
+            "Step 1: Hold one dumbbell securely with both hands.",
+            "Step 2: Position it behind your head with elbows pointing upward.",
+            "Step 3: Extend your arms comfortably and lower slowly."
+        ]
+    }
+
+    selected_exercise = st.selectbox(
+        "Choose an exercise",
+        list(exercises.keys())
+    )
+
+    st.markdown(f"### 🏋️ {selected_exercise}")
+
+    for step in exercises[selected_exercise]:
+        st.write("•", step)
+
+    st.caption(
+        "Learn proper technique, use comfortable movements, "
+        "and ask a qualified coach for help with gym equipment."
+    )
+
 
 with nutrition_tab:
     st.subheader("Learn about balanced nutrition")
