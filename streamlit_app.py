@@ -221,7 +221,7 @@ with workout_tab:
 
     selected_exercise = st.selectbox(
         "Choose an exercise",
-        list(exercises.keys())
+    list(exercises.keys())
     )
 
     st.markdown(f"### 🏋️ {selected_exercise}")
