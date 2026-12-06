@@ -219,12 +219,9 @@ use_container_width=True
         ]
     }
 
-    selected_exercise =
-        st.selectbox(
-        "Choose an exercise",
-    list(exercises.keys())
+        selected_exercise=st.selectbox(
+        "Choose an exercise",list(exercises.keys()) 
     )
-
     st.markdown(f"### 🏋️ {selected_exercise}")
 
     for step in exercises[selected_exercise]:
