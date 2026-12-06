@@ -160,7 +160,7 @@ with workout_tab:
         st.caption("Bird Dog photo — PTPioneer, CC BY 2.0.")
     
     st.image(
-        "fitbro_exercise_guide.png",
+        "fitbro_exercise_guide_v2.png",
         caption="FITBRO AI - Exercise Guide",
 use_container_width=True
     )
