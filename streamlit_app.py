@@ -159,10 +159,10 @@ with workout_tab:
             )
         st.caption("Bird Dog photo — PTPioneer, CC BY 2.0.")
     
-        st.image(
+    st.image(
         "fitbro_exercise_guide.png",
         caption="FITBRO AI - Exercise Guide",
-        use_container_width=True
+use_container_width=True
     )
 
     exercises = {
@@ -220,7 +220,7 @@ with workout_tab:
     }
 
     selected_exercise =
-    st.selectbox(
+        st.selectbox(
         "Choose an exercise",
     list(exercises.keys())
     )
